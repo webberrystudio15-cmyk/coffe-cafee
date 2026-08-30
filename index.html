@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Velvet & Roast | Coffee Sanctuary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+    --dark:#160b07;
+    --dark2:#24130c;
+    --brown:#3b2117;
+    --brown2:#6e4633;
+    --cream:#f7f2e9;
+    --white:#fffdf9;
+    --caramel:#d99452;
+    --light:#f0dfcb;
+    --text:#24150e;
+    --muted:#a98f7f;
+    --transition:all .7s cubic-bezier(.16,1,.3,1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    color:white;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    font-family:'Cinzel',serif;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(20,10,6,.7);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(217,148,82,.2);
+}
+
+.logo{
+    color:white;
+    text-decoration:none;
+    font-family:'Cinzel',serif;
+    font-size:1.35rem;
+    font-weight:700;
+}
+
+.logo span{
+    color:var(--caramel);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#f7eee7;
+    font-size:.72rem;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--caramel);
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:1.4rem;
+}
+
+/* =========================
+HOME + ABOUT SLIDER
+========================= */
+
+.top-slider{
+    height:200vh;
+    position:relative;
+}
+
+.slider-sticky{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:hidden;
+}
+
+.slider-track{
+    display:flex;
+    width:200vw;
+    height:100vh;
+    transform:translateX(0);
+    transition:transform 1s cubic-bezier(.16,1,.3,1);
+}
+
+.slider-track.about-active{
+    transform:translateX(-100vw);
+}
+
+.slide{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* =========================
+HOME
+========================= */
+
+.home{
+    background:var(--dark);
+}
+
+.home video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+    filter:brightness(.78);
+}
+
+.home-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(22,11,7,.68),
+        rgba(22,11,7,.15),
+        rgba(22,11,7,.35)
+    );
+    z-index:1;
+}
+
+.home-content{
+    position:relative;
+    z-index:2;
+    width:85%;
+    max-width:1250px;
+}
+
+.home h1{
+    font-size:clamp(2.7rem,5vw,4.8rem);
+    max-width:700px;
+    line-height:1.12;
+}
+
+.home h1 span{
+    color:var(--caramel);
+    font-weight:400;
+    font-style:italic;
+}
+
+.home p{
+    margin-top:20px;
+    max-width:550px;
+    line-height:1.8;
+    color:#f1e7df;
+    font-size:.95rem;
+}
+
+.home-btn{
+    margin-top:30px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 27px;
+    border-radius:40px;
+    background:var(--caramel);
+    color:white;
+    text-decoration:none;
+    font-size:.75rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:600;
+    transition:var(--transition);
+}
+
+.home-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(217,148,82,.35);
+}
+
+.scroll-hint{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:3;
+    font-size:.68rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    animation:hint 1.5s infinite alternate;
+}
+
+@keyframes hint{
+    from{transform:translate(-50%,0)}
+    to{transform:translate(-50%,8px)}
+}
+
+/* =========================
+ABOUT
+========================= */
+
+.about{
+    background:var(--dark);
+}
+
+.about video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.about-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(20,10,6,.82),
+        rgba(20,10,6,.42),
+        rgba(20,10,6,.7)
+    );
+}
+
+.about-content{
+    position:relative;
+    z-index:2;
+    width:85%;
+    max-width:1200px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-left h2{
+    font-size:clamp(2.4rem,4vw,4rem);
+    line-height:1.2;
+}
+
+.about-left h2 span{
+    color:var(--caramel);
+    font-style:italic;
+    font-weight:400;
+}
+
+.about-left p{
+    margin-top:22px;
+    color:#eee2d9;
+    line-height:1.8;
+    font-size:.93rem;
+}
+
+.about-options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.about-option{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    padding:16px;
+    text-decoration:none;
+    color:white;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    transition:var(--transition);
+    font-size:.76rem;
+}
+
+.about-option i{
+    color:var(--caramel);
+    font-size:1rem;
+}
+
+.about-option:hover{
+    transform:translateY(-5px);
+    background:var(--caramel);
+    color:#25140d;
+}
+
+.about-option:hover i{
+    color:#25140d;
+}
+
+/* =========================
+GENERAL SECTIONS
+========================= */
+
+section.vertical{
+    position:relative;
+    z-index:2;
+    padding:110px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title p{
+    color:var(--caramel);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:.7rem;
+    margin-bottom:12px;
+}
+
+.section-title h2{
+    font-size:clamp(2.1rem,4vw,3.5rem);
+}
+
+.section-title h2 span{
+    color:var(--caramel);
+    font-style:italic;
+    font-weight:400;
+}
+
+/* =========================
+MENU
+========================= */
+
+.menu-section{
+    background:var(--dark);
+}
+
+.menu-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.menu-card{
+    background:#2b1710;
+    border:1px solid rgba(217,148,82,.22);
+    border-radius:20px;
+    overflow:hidden;
+    transition:var(--transition);
+}
+
+.menu-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+
+.menu-card video{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.menu-info{
+    padding:24px;
+}
+
+.menu-info h3{
+    font-size:1.4rem;
+}
+
+.menu-info p{
+    margin-top:10px;
+    color:#cdbbb0;
+    font-size:.82rem;
+    line-height:1.7;
+}
+
+.price{
+    margin-top:20px;
+    color:var(--caramel);
+    font-family:'Cinzel',serif;
+}
+
+/* =========================
+INTERIOR NORMAL SCROLL
+========================= */
+
+.interior{
+    background:var(--cream);
+    color:var(--text);
+}
+
+.interior .section-title h2{
+    color:var(--text);
+}
+
+.interior-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    gap:55px;
+}
+
+.interior-card{
+    height:500px;
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 20px 45px rgba(50,25,15,.18);
+    transform:translateY(50px);
+    opacity:0;
+    transition:1s cubic-bezier(.16,1,.3,1);
+}
+
+.interior-card.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.interior-card video,
+.interior-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s;
+}
+
+.interior-card:hover video,
+.interior-card:hover img{
+    transform:scale(1.05);
+}
+
+.interior-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,rgba(20,10,6,.8),transparent 65%);
+}
+
+.interior-text{
+    position:absolute;
+    left:40px;
+    bottom:35px;
+    color:white;
+}
+
+.interior-text span{
+    color:var(--caramel);
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.interior-text h3{
+    margin-top:10px;
+    font-size:2rem;
+}
+
+/* =========================
+REVIEWS
+ONLY THIS SECTION MODIFIED
+========================= */
+
+.reviews{
+    background:#fffdf9;
+    color:var(--text);
+    overflow:hidden;
+    position:relative;
+}
+
+.reviews .section-title{
+    position:relative;
+    z-index:5;
+}
+
+.reviews .section-title h2{
+    color:var(--text);
+}
+
+/* TWO COMMENT COLUMNS */
+
+.review-columns{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    position:relative;
+    z-index:5;
+}
+
+.review-column{
+    height:470px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:12px 18px 20px 8px;
+    scroll-behavior:smooth;
+    scrollbar-width:thin;
+    scrollbar-color:#c69a76 transparent;
+}
+
+.review-column::-webkit-scrollbar{
+    width:6px;
+}
+
+.review-column::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.review-column::-webkit-scrollbar-thumb{
+    background:#c69a76;
+    border-radius:20px;
+}
+
+/* COMMENT */
+
+.review{
+    width:100%;
+    padding:19px 20px;
+    margin-bottom:22px;
+    border-radius:22px;
+    background:#ffffff;
+    border:1px solid rgba(110,70,51,.18);
+    box-shadow:0 12px 30px rgba(60,35,20,.10);
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    position:relative;
+    transition:.5s cubic-bezier(.16,1,.3,1);
+    animation:reviewFloat 3.2s ease-in-out infinite alternate;
+}
+
+.review:nth-child(even){
+    background:#f8eee5;
+}
+
+.review:hover{
+    transform:translateY(-7px) scale(1.015);
+    box-shadow:0 20px 40px rgba(60,35,20,.17);
+}
+
+.review-profile{
+    width:50px;
+    height:50px;
+    min-width:50px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid #ead8c7;
+    box-shadow:0 5px 12px rgba(50,25,15,.12);
+}
+
+.review-profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.review-content{
+    flex:1;
+    min-width:0;
+}
+
+.review-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.review-name{
+    font-size:.82rem;
+    font-weight:700;
+    color:#3b2117;
+}
+
+.review-handle{
+    font-size:.65rem;
+    color:#a98f7f;
+    margin-left:4px;
+}
+
+.review-stars{
+    color:#b87542;
+    font-size:.65rem;
+    letter-spacing:1px;
+    white-space:nowrap;
+}
+
+.review p{
+    margin-top:9px;
+    font-size:.82rem;
+    line-height:1.7;
+    color:#594237;
+}
+
+.review-time{
+    display:block;
+    margin-top:9px;
+    font-size:.6rem;
+    color:#b19a8b;
+}
+
+@keyframes reviewFloat{
+    from{
+        transform:translateY(0) rotate(-.2deg);
+    }
+
+    to{
+        transform:translateY(-6px) rotate(.2deg);
+    }
+}
+
+/* COFFEE BEANS ONLY INSIDE REVIEWS */
+
+.review-beans{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+}
+
+.review-bean{
+    position:absolute;
+    bottom:-50px;
+    width:18px;
+    height:27px;
+    border-radius:50%;
+    background:rgba(92,53,35,.13);
+    pointer-events:none;
+    animation:reviewBeanFloat linear infinite;
+}
+
+.review-bean::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:75%;
+    left:50%;
+    top:12%;
+    background:rgba(65,35,20,.2);
+    transform:rotate(20deg);
+}
+
+@keyframes reviewBeanFloat{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    85%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-750px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+LOCATION
+========================= */
+
+.location{
+    background:url("image/image.jpg") center/cover no-repeat;
+}
+
+.location-wrap{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:50px;
+    align-items:center;
+}
+
+.location-info h2{
+    font-size:clamp(2.2rem,4vw,3.4rem);
+}
+
+.location-info h2 span{
+    color:var(--caramel);
+    font-style:italic;
+}
+
+.location-info > p{
+    margin-top:18px;
+    color:#cbb9ae;
+    line-height:1.8;
+    font-size:.9rem;
+}
+
+.location-list{
+    margin-top:30px;
+    list-style:none;
+}
+
+.location-list li{
+    margin:18px 0;
+    display:flex;
+    gap:15px;
+    color:#e3d6ce;
+    font-size:.88rem;
+}
+
+.location-list i{
+    color:var(--caramel);
+    width:20px;
+}
+
+.map{
+    height:320px;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid rgba(217,148,82,.3);
+    box-shadow:0 20px 45px rgba(0,0,0,.4);
+    background:#24130c;
+}
+
+.map iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+/* =========================
+RESERVATION
+========================= */
+
+.reservation{
+    background:var(--dark);
+    color:white;
+}
+
+.reservation-box{
+    max-width:850px;
+    margin:auto;
+    padding:55px;
+    border-radius:28px;
+    background:linear-gradient(145deg,#2d1810,#1c0d08);
+    border:1px solid rgba(217,148,82,.25);
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+    position:relative;
+    overflow:hidden;
+}
+
+.reservation-box::before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(217,148,82,.07);
+    right:-70px;
+    top:-70px;
+}
+
+.reservation-box h2{
+    text-align:center;
+    font-size:2.6rem;
+}
+
+.reservation-box h2 span{
+    color:var(--caramel);
+    font-style:italic;
+}
+
+.reservation-box > p{
+    text-align:center;
+    color:#cbb9ae;
+    margin:15px auto 35px;
+    max-width:550px;
+    font-size:.85rem;
+    line-height:1.7;
+}
+
+.reservation-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.reservation-form input,
+.reservation-form select{
+    width:100%;
+    padding:15px 17px;
+    border-radius:12px;
+    border:1px solid rgba(217,148,82,.25);
+    background:#160b07;
+    color:white;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    outline:none;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus{
+    border-color:var(--caramel);
+}
+
+.reservation-form input::placeholder{
+    color:#8f786c;
+}
+
+.reservation-submit{
+    grid-column:1/-1;
+    margin-top:8px;
+    padding:15px;
+    border:0;
+    border-radius:30px;
+    background:var(--caramel);
+    color:white;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:.72rem;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.reservation-submit:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(217,148,82,.3);
+}
+
+/* =========================
+CONTACT
+========================= */
+
+.contact{
+    background:var(--cream);
+    color:var(--text);
+}
+
+.contact-box{
+    max-width:900px;
+    margin:auto;
+    padding:65px;
+    border-radius:30px;
+    background:white;
+    box-shadow:0 25px 60px rgba(60,30,15,.13);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-box::before{
+    content:"☕";
+    position:absolute;
+    font-size:12rem;
+    opacity:.04;
+    right:-20px;
+    top:-40px;
+}
+
+.contact-box h2{
+    font-size:2.7rem;
+}
+
+.contact-box h2 span{
+    color:var(--caramel);
+    font-style:italic;
+}
+
+.contact-box p{
+    margin:18px auto 30px;
+    max-width:500px;
+    color:#795f51;
+    font-size:.88rem;
+    line-height:1.8;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.socials a{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#321b12;
+    color:white;
+    text-decoration:none;
+    transition:var(--transition);
+}
+
+.socials a:hover{
+    background:var(--caramel);
+    transform:translateY(-6px);
+}
+
+footer{
+    background:#160b07;
+    padding:25px;
+    text-align:center;
+    color:#9f887b;
+    font-size:.75rem;
+}
+
+/* =========================
+SCROLL REVEAL
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .about-content{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* REVIEW MOBILE */
+
+    .review-columns{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .review-column{
+        height:350px;
+    }
+
+    .review-column:nth-child(2){
+        display:none;
+    }
+
+    .location-wrap{
+        grid-template-columns:1fr;
+    }
+
+    .home-content{
+        width:88%;
+    }
+
+    .interior-card{
+        height:400px;
+    }
+
+    .contact-box{
+        padding:45px 25px;
+    }
+
+    .top-slider{
+        height:200vh;
+    }
+
+    .reservation-box{
+        padding:40px 22px;
+    }
+
+    .reservation-form{
+        grid-template-columns:1fr;
+    }
+
+    .reservation-submit{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home" class="logo">
+        Velvet <span>& Roast</span>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#interior">Interior</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</nav>
+
+
+<!-- HOME + ABOUT ONLY HORIZONTAL -->
+
+<div class="top-slider">
+
+    <div class="slider-sticky">
+
+        <div class="slider-track" id="sliderTrack">
+
+            <!-- HOME -->
+
+            <section class="slide home" id="home">
+
+                <video autoplay muted loop playsinline>
+                    <source src="videos/hero.mp4" type="video/mp4">
+                </video>
+
+                <div class="home-overlay"></div>
+
+                <div class="home-content">
+
+                    <h1>
+                        Experience Pure
+                        <span>Coffee Luxury</span>
+                    </h1>
+
+                    <p>
+                        A sanctuary where slow mornings, rich aromas and beautifully crafted coffee come together.
+                    </p>
+
+                    <a href="#aboutSlide" class="home-btn">
+                        Enter the Sanctuary
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="scroll-hint">
+                    Scroll to explore
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT -->
+
+            <section class="slide about" id="aboutSlide">
+
+                <video autoplay muted loop playsinline>
+                    <source src="videos/about.mp4" type="video/mp4">
+                </video>
+
+                <div class="about-overlay"></div>
+
+                <div class="about-content">
+
+                    <div class="about-left">
+
+                        <h2>
+                            Crafted Slowly.
+                            <span>Enjoyed Fully.</span>
+                        </h2>
+
+                        <p>
+                            Velvet & Roast is more than a coffee stop. It is a quiet little escape designed around warmth, aroma and beautifully crafted moments.
+                        </p>
+
+                        <p>
+                            Explore our menu, interiors, customer stories and find your next favourite coffee corner.
+                        </p>
+
+                    </div>
+
+                    <div class="about-options">
+
+                        <a href="#menu" class="about-option">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            Menu
+                        </a>
+
+                        <a href="#interior" class="about-option">
+                            <i class="fa-solid fa-couch"></i>
+                            Interior
+                        </a>
+
+                        <a href="#reviews" class="about-option">
+                            <i class="fa-solid fa-star"></i>
+                            Reviews
+                        </a>
+
+                        <a href="#location" class="about-option">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Location
+                        </a>
+
+                        <a href="#contact" class="about-option">
+                            <i class="fa-solid fa-envelope"></i>
+                            Contact
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NORMAL VERTICAL SCROLL STARTS HERE -->
+
+<section class="vertical menu-section" id="menu">
+
+    <div class="section-title reveal">
+        <p>Made for your mood</p>
+        <h2>Our Signature <span>Menu</span></h2>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-card reveal">
+
+            <video autoplay muted loop playsinline>
+                <source src="videos/latte.mp4" type="video/mp4">
+            </video>
+
+            <div class="menu-info">
+
+                <h3>Espresso</h3>
+
+                <p>
+                    Bold, rich and intensely aromatic. A small cup with a powerful personality.
+                </p>
+
+                <div class="price">$4.50</div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-card reveal">
+
+            <video autoplay muted loop playsinline>
+                <source src="videos/latewhite.mp4" type="video/mp4">
+            </video>
+
+            <div class="menu-info">
+
+                <h3>Velvet Latte</h3>
+
+                <p>
+                    Smooth espresso folded into perfectly steamed milk and soft silky foam.
+                </p>
+
+                <div class="price">$5.50</div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-card reveal">
+
+            <video autoplay muted loop playsinline>
+                <source src="videos/pourover.mp4" type="video/mp4">
+            </video>
+
+            <div class="menu-info">
+
+                <h3>Cold Brew</h3>
+
+                <p>
+                    Slowly steeped for a smooth, naturally sweet and refreshing coffee experience.
+                </p>
+
+                <div class="price">$6.20</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTERIORS -->
+
+<section class="vertical interior" id="interior">
+
+    <div class="section-title reveal">
+
+        <p>Step inside</p>
+
+        <h2>
+            Explore the <span>Interior</span>
+        </h2>
+
+    </div>
+
+    <div class="interior-grid">
+
+        <div class="interior-card">
+
+            <video autoplay muted loop playsinline>
+                <source src="videos/cafe2.mp4" type="video/mp4">
+            </video>
+
+            <div class="interior-overlay"></div>
+
+            <div class="interior-text">
+
+                <span>The Experience</span>
+
+                <h3>The Coffee Bar</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="interior-card">
+
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=90">
+
+            <div class="interior-overlay"></div>
+
+            <div class="interior-text">
+
+                <span>Comfort & Calm</span>
+
+                <h3>Velvet Corners</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="interior-card">
+
+            <video autoplay muted loop playsinline>
+                <source src="videos/cafe3.mp4" type="video/mp4">
+            </video>
+
+            <div class="interior-overlay"></div>
+
+            <div class="interior-text">
+
+                <span>After Hours</span>
+
+                <h3>Warm Evenings</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+REVIEWS
+========================= -->
+
+<section class="vertical reviews" id="reviews">
+
+    <!-- COFFEE BEANS -->
+    <div class="review-beans" id="reviewBeans"></div>
+
+    <div class="section-title reveal">
+
+        <p>From our people</p>
+
+        <h2>
+            Little <span>Love Notes</span>
+        </h2>
+
+    </div>
+
+
+    <!-- TWO SCROLLABLE COMMENT AREAS -->
+
+    <div class="review-columns">
+
+
+        <!-- LEFT COMMENT COLUMN -->
+
+        <div class="review-column">
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=47">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Emma D.</span>
+                            <span class="review-handle">@emmad</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        The coffee and atmosphere are literally perfection.
+                        I came for one coffee and stayed for hours. 🤎☕
+                    </p>
+
+                    <span class="review-time">
+                        2 days ago · Coffee & chill
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=25">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Olivia S.</span>
+                            <span class="review-handle">@olivias</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Beautiful interiors, amazing coffee and the cutest
+                        little corners everywhere. Definitely coming back. 🤍
+                    </p>
+
+                    <span class="review-time">
+                        1 week ago · The Coffee Bar
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=44">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Sophia M.</span>
+                            <span class="review-handle">@sophiam</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Cozy, aesthetic and exactly the vibe I wanted.
+                        This place feels like a warm hug. 🤎
+                    </p>
+
+                    <span class="review-time">
+                        2 weeks ago · Velvet & Roast
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=12">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Mia R.</span>
+                            <span class="review-handle">@miar</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        The latte was SO creamy and the place is ridiculously
+                        cute. I could honestly spend my whole day here. ☕🤎
+                    </p>
+
+                    <span class="review-time">
+                        3 weeks ago · Velvet Latte
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- RIGHT COMMENT COLUMN -->
+
+        <div class="review-column">
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=32">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Liam C.</span>
+                            <span class="review-handle">@liam.c</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        My new favourite little escape in the city.
+                        The cold brew is SO good. 🥹
+                    </p>
+
+                    <span class="review-time">
+                        4 days ago · Cold Brew
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=11">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Noah K.</span>
+                            <span class="review-handle">@noahk</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        One of those places where you never want to leave.
+                        Great coffee, calm music and such a nice atmosphere. ☕
+                    </p>
+
+                    <span class="review-time">
+                        2 weeks ago · Morning coffee
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=36">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Ava P.</span>
+                            <span class="review-handle">@avap</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Okay but that cold brew??? Absolutely worth coming
+                        back for. Smooth, refreshing and addictive. 😂
+                    </p>
+
+                    <span class="review-time">
+                        1 week ago · Cold Brew
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="review-profile">
+                    <img src="https://i.pravatar.cc/100?img=49">
+                </div>
+
+                <div class="review-content">
+
+                    <div class="review-top">
+
+                        <div>
+                            <span class="review-name">Chloe W.</span>
+                            <span class="review-handle">@chloew</span>
+                        </div>
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Came for coffee, stayed because the vibe was too good.
+                        Such a peaceful little place. 🥹🤎
+                    </p>
+
+                    <span class="review-time">
+                        3 weeks ago · Coffee & chill
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCATION -->
+
+<section class="vertical location" id="location">
+
+    <div class="location-wrap">
+
+        <div class="location-info reveal">
+
+            <h2>
+                Find Our
+                <span>Sanctuary</span>
+            </h2>
+
+            <p>
+                Drop in for your daily ritual, a quiet conversation or simply a perfectly made cup of coffee.
+            </p>
+
+            <ul class="location-list">
+
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    123 Coffee Lane, Brew District
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-clock"></i>
+                    Monday – Sunday · 7:00 AM – 9:00 PM
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    +1 (555) 456-7890
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-envelope"></i>
+                    hello@velvetandroast.com
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="map reveal">
+
+            <iframe
+                src="https://www.google.com/maps?q=123%20Coffee%20Lane%2C%20Brew%20District&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESERVATION -->
+
+<section class="vertical reservation" id="reservation">
+
+    <div class="reservation-box reveal">
+
+        <h2>
+            Reserve Your
+            <span>Table</span>
+        </h2>
+
+        <p>
+            Choose your preferred date and time and we'll keep a cosy little corner ready for you.
+        </p>
+
+        <form class="reservation-form">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="tel" placeholder="Phone Number" required>
+
+            <input type="date" required>
+
+            <input type="time" required>
+
+            <select required>
+                <option value="">Number of Guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5 Guests</option>
+                <option>6+ Guests</option>
+            </select>
+
+            <input type="text" placeholder="Special Request">
+
+            <button type="submit" class="reservation-submit">
+                Reserve My Table
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="vertical contact" id="contact">
+
+    <div class="contact-box reveal">
+
+        <h2>
+            Stay in the
+            <span>Loop</span>
+        </h2>
+
+        <p>
+            Follow our little coffee world, discover new brews and stay connected with everything happening at Velvet & Roast.
+        </p>
+
+        <div class="socials">
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 <span style="color:#d99452">Velvet & Roast</span>
+    · Crafted for slow moments and good coffee.
+
+</footer>
+
+
+<script>
+
+/* REVIEW COFFEE BEANS ONLY */
+
+const reviewBeanContainer=document.getElementById("reviewBeans");
+
+for(let i=0;i<35;i++){
+
+    const bean=document.createElement("div");
+
+    bean.classList.add("review-bean");
+
+    bean.style.left=Math.random()*100+"%";
+
+    const size=Math.random()*15+10;
+
+    bean.style.width=size+"px";
+    bean.style.height=size*1.35+"px";
+
+    bean.style.animationDuration=Math.random()*8+7+"s";
+
+    bean.style.animationDelay=Math.random()*8+"s";
+
+    reviewBeanContainer.appendChild(bean);
+
+}
+
+
+/* HOME TO ABOUT HORIZONTAL TRANSITION */
+
+const sliderTrack=document.getElementById("sliderTrack");
+
+window.addEventListener("scroll",()=>{
+
+    const slider=document.querySelector(".top-slider");
+
+    const rect=slider.getBoundingClientRect();
+
+    const progress=Math.min(
+        Math.max(-rect.top/window.innerHeight,0),
+        1
+    );
+
+    if(progress>0.42){
+
+        sliderTrack.classList.add("about-active");
+
+    }else{
+
+        sliderTrack.classList.remove("about-active");
+
+    }
+
+});
+
+
+/* ABOUT BUTTON */
+
+document.querySelector(".home-btn").addEventListener("click",(e)=>{
+
+    e.preventDefault();
+
+    window.scrollTo({
+
+        top:window.innerHeight,
+
+        behavior:"smooth"
+
+    });
+
+});
+
+
+/* NORMAL SCROLL REVEAL */
+
+const revealElements=document.querySelectorAll(".reveal");
+
+const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("active");
+
+        }
+
+    });
+
+},{
+
+    threshold:.15
+
+});
+
+revealElements.forEach(element=>observer.observe(element));
+
+
+/* INTERIOR REVEAL */
+
+const interiors=document.querySelectorAll(".interior-card");
+
+const interiorObserver=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+
+    threshold:.2
+
+});
+
+interiors.forEach(card=>interiorObserver.observe(card));
+
+
+/* RESERVATION FORM */
+
+document.querySelector(".reservation-form").addEventListener("submit",(e)=>{
+
+    e.preventDefault();
+
+    alert("Your table reservation request has been received! ☕");
+
+});
+
+</script>
+
+</body>
+</html>
